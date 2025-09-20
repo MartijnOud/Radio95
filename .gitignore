@@ -1,0 +1,25 @@
+# compiled css
+.main.css.map
+.main.min.css
+
+.sftp-config
+sftp-config.json
+.sql
+.idea
+.sftp.json
+.vscode
+
+# Auto generated
+.DS_Store
+Thumbs.db
+
+# Composer
+composer.phar
+
+# Misc
+bower_components
+node_modules/
+.sublime-gulp.cache
+.sass-cache
+
+.css.map

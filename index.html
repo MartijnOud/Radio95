@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="theme-color" content="#008080">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Radio 95 — Eén klik naar je favoriete radio</title>
+    <meta name="description" content="Radio luisteren hoeft niet ingewikkeld te zijn. Online radio is weer simpel en snel.">
+    <style>
+        *, ::after, ::before { box-sizing: border-box; }
+        html { font-size:62.5% }
+        body { background:#008080; color:#222; font-size:1.6rem; font-family:"Pixelated MS Sans Serif",Arial; margin:0; }
+        :root {
+            --thumb-img: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="11" height="21" fill="none"><path fill="%23fff" fill-rule="evenodd" d="M0 0v20h1V1h9V0Z" clip-rule="evenodd"/><path fill="%23C0C7C8" d="M1 1h8v18H1z"/><path fill="%2387888F" fill-rule="evenodd" d="M9 1h1v19H1v-1h8Z" clip-rule="evenodd"/><path fill="%23000" fill-rule="evenodd" d="M10 0h1v21H0v-1h10Z" clip-rule="evenodd"/></svg>');
+        }
+        .masthead { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px; padding:1rem 2.5rem; }
+        .masthead__title { display: flex; justify-content: center; align-items: center; padding: 2rem; width: 100%; color: #fff }
+        main { min-height: calc(100vh - 8rem); padding-bottom: 8rem }
+        .station { background:#bcbebd; box-shadow: inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff; border:2px solid #004e4e; padding:1rem; cursor:pointer; border-radius:4px; }
+        .station img { display:flex; justify-content: center; align-items: center; width:100%; height:48px; object-fit:contain; text-align: center;  }
+        .player { background:#c0c0c0; box-shadow: inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff; padding:3px; position:sticky; bottom:0; }
+        .player__title{background:#000080;color:#fff;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+        .player__title .player__close,.player__title button[aria-label="Sluiten"]{display:block;padding:1rem;min-width:1.6rem;min-height:1.4rem;width:1.6rem;height:1.4rem;border:0;border-radius:0;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #dfdfdf,inset -2px -2px grey,inset 2px 2px #fff;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="7" fill="none"><path fill="%23000" fill-rule="evenodd" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0V0Z" clip-rule="evenodd"/></svg>');background-repeat:no-repeat;background-position:center}
+        .player__title .player__close:active,.player__title button[aria-label="Sluiten"]:active{box-shadow:inset -1px -1px #ffffff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080}
+        .player__title .player__close:focus,.player__title button[aria-label="Sluiten"]:focus{outline:none}
+        .player__window { display:flex; gap:10px; align-items:center; }
+        .player__window button { padding:6px 12px; }
+        .player__window input[type="range"] { width:200px; }
+        button { border: none; border-radius: 0; box-sizing: border-box; min-height: 23px; min-width: 75px; padding: 0 12px; background: silver; box-shadow: inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf; }
+        button:focus, .station:focus { outline: 1px dotted #000; outline-offset: -4px; }
+        button:active, .station:active { box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;  }
+        .player__window{padding:1rem; gap:1.6rem}
+        .player__window button{padding:.8rem 1.6rem;min-height:3rem;min-width:7.5rem}
+        .player__window input[type="range"]{width:24rem}
+        input[type="range"]{-webkit-appearance:none;-moz-appearance:none;appearance:none;background:transparent;width:24rem;height:3rem;cursor:pointer;outline:none}
+        input[type="range"]::-webkit-slider-runnable-track{width:100%;height:.2rem;box-sizing:border-box;background:#000;border-right:1px solid grey;border-bottom:1px solid grey;box-shadow:1px 0 0 #fff,1px 1px 0 #fff,0 1px 0 #fff,-1px 0 0 darkgrey,-1px -1px 0 darkgrey,0 -1px 0 darkgrey,-1px 1px 0 #fff,1px -1px darkgrey}
+        input[type="range"]::-moz-range-track{width:100%;height:.2rem;box-sizing:border-box;background:#000;border-right:1px solid grey;border-bottom:1px solid grey;box-shadow:1px 0 0 #fff,1px 1px 0 #fff,0 1px 0 #fff,-1px 0 0 darkgrey,-1px -1px 0 darkgrey,0 -1px 0 darkgrey,-1px 1px 0 #fff,1px -1px darkgrey}
+        input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:1.1rem;height:2.1rem;border:0;border-radius:0;background:var(--thumb-img) no-repeat center;background-size:contain;transform:translateY(-1rem)}
+        input[type="range"]::-moz-range-thumb{width:1.1rem;height:2.1rem;border:0;border-radius:0;background:var(--thumb-img) no-repeat center;background-size:contain}
+        input[type="range"]::-ms-thumb{width:1.1rem;height:2.1rem;border:0;border-radius:0;background:var(--thumb-img) no-repeat center;background-size:contain;transform:translateY(-.2rem)}
+        input[type="range"]:focus-visible{outline:1px dotted #000;outline-offset:-.2rem}
+        input[type="range"]:disabled{opacity:.6;cursor:not-allowed}
+    </style>
+</head>
+<body>
+
+<main>
+<div class="masthead__title"><h1>Online radio luisteren is weer simpel</h1></div>
+<section class="masthead">
+    <!-- Publieke Omroep -->
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio1-bb-mp3"><img src="" alt="NPO Radio 1"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio2-bb-mp3"><img src="" alt="NPO Radio 2"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/3fm-bb-mp3"><img src="" alt="NPO 3 FM"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio4-bb-mp3"><img src="" alt="NPO Radio 4"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio5-bb-mp3"><img src="" alt="NPO Radio 5"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-bb-mp3"><img src="" alt="NPO FunX NL"></div>
+
+    <!-- Themazenders Publieke Omroep -->
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio2-sterrennl-mp3"><img src="" alt="NPO Sterren nl"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/3fm-serioustalent-mp3"><img src="" alt="NPO 3FM KX"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio6-bb-mp3"><img src="" alt="NPO Soul &amp; Jazz"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/npoblend-bb-mp3"><img src="" alt="NPO BLEND"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-arab-bb-mp3"><img src="" alt="NPO FunX Amsterdam Arab"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-dance-bb-mp3"><img src="" alt="NPO FunX Fissa"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl:80/funx-hiphop-bb-mp3"><img src="" alt="NPO FunX Den Haag / Hip Hop"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-latin-bb-mp3"><img src="" alt="NPO FunX Utrecht / Latin"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-reggae-bb-mp3"><img src="" alt="NPO FunX Rotterdam / Afro"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-slowjamz-bb-mp3"><img src="" alt="NPO FunX Slow Jamz"></div>
+
+    <!-- Commerciële radiozenders -->
+    <div class="station" role="button" data-stream="https://stream.100p.nl/100pctnl.mp3.m3u"><img src="" alt="100% NL"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/4EVER49.mp3"><img src="" alt="4EVER49 Radio"></div>
+    <div class="station" role="button" data-stream="https://stream.gal.io/arrow"><img src="" alt="Arrow Classic Rock"></div>
+    <div class="station" role="button" data-stream="https://28993.live.streamtheworld.com/BNR_NIEUWSRADIO.mp3?dist=other"><img src="" alt="BNR Nieuwsradio"></div>
+    <div class="station" role="button" data-stream="https://28503.live.streamtheworld.com/BNR_BUSINESS_BEATS.mp3"><img src="" alt="BNR Business Beats"></div>
+    <div class="station" role="button" data-stream="https://ice.cr2.streamzilla.xlcdn.com:8000/sz=efteling=hdstream"><img src="" alt="Efteling Kids Radio"></div>
+    <div class="station" role="button" data-stream="https://www.grootnieuwsradio.nl/player/gnr"><img src="" alt="GrootnieuwsRadio"></div>
+    <div class="station" role="button" data-stream="https://stream.wildfm.nl/GOD_Radio"><img src="" alt="GOD Radio"></div>
+    <div class="station" role="button" data-stream="https://stream.joe.nl/joe/mp3"><img src="" alt="JOE"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/pls/KINK.pls"><img src="" alt="KINK"></div>
+    <div class="station" role="button" data-stream="https://stream.magicfm.nl/magicfm"><img src="" alt="Magic FM"></div>
+    <div class="station" role="button" data-stream="https://stream.qmusic.nl/qmusic/mp3"><img src="" alt="Q-Music"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3"><img src="" alt="Radio 10"></div>
+    <div class="station" role="button" data-stream="https://www.radiocontinu.nl/listen/listenaac.pls"><img src="" alt="Radio Continu"></div>
+    <div class="station" role="button" data-stream="https://22553.live.streamtheworld.com/TLPSTR17.mp3"><img src="" alt="Radio Noordzee"></div>
+    <div class="station" role="button" data-stream="https://audio-edge-ey5nr.ams.s.radiomast.io/7f5e877e-8c01-4a7b-9435-c8bfd21f25cc"><img src="" alt="Yoursafe"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3"><img src="" alt="Radio 538"></div>
+    <div class="station" role="button" data-stream="https://87.233.180.73:8000/listen.pls"><img src="" alt="Radio Maria"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/VERONICA.mp3"><img src="" alt="Radio Veronica"></div>
+    <div class="station" role="button" data-stream="https://www.skyradio.nl/player/skyradio.pls"><img src="" alt="Sky Radio"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/slam.m3u"><img src="" alt="Slam!"></div>
+    <div class="station" role="button" data-stream="https://20863.live.streamtheworld.com/SUBLIME.mp3"><img src="" alt="SubLime"></div>
+    <div class="station" role="button" data-stream="https://stream.ujala.nl/ujala"><img src="" alt="Ujala"></div>
+    <div class="station" role="button" data-stream="https://stream.viberadio.nl/viberadio"><img src="" alt="Vibe Radio"></div>
+
+    <!-- Commerciële themazenders -->
+    <div class="station" role="button" data-stream="https://stream.radiocorp.nl/web01_mp3"><img src="" alt="100% NL Feest"></div>
+    <div class="station" role="button" data-stream="https://stream.radiocorp.nl/web02_mp3"><img src="" alt="100 %NL Non-stop"></div>
+    <div class="station" role="button" data-stream="https://stream.radiocorp.nl/web03_mp3"><img src="" alt="100% NL 70's 80's"></div>
+    <div class="station" role="button" data-stream="https://stream.radiocorp.nl/web04_mp3"><img src="" alt="100 %NL 90's 00's"></div>
+
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR01.mp3"><img src="" alt="538 Dance Department"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR08.mp3"><img src="" alt="538 Classics"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR09.mp3"><img src="" alt="538 Non Stop"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR11.mp3"><img src="" alt="538 Hitzone"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR19.mp3"><img src="" alt="538 Ibiza"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR21.mp3"><img src="" alt="538 90's"></div>
+    <div class="station" role="button" data-stream="https://21293.live.streamtheworld.com/OWR_INTERNATIONALAAC.aac"><img src="" alt="538 One World Radio"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR13.mp3"><img src="" alt="538 Top 50"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR16.mp3"><img src="" alt="538 Party"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR06.mp3"><img src="" alt="538 Zomer"></div>
+
+    <div class="station" role="button" data-stream="https://www.grootnieuwsradio.nl/player/non-stop"><img src="" alt="GrootnieuwsRadio Non-Stop"></div>
+    <div class="station" role="button" data-stream="https://www.grootnieuwsradio.nl/player/blijde-klanken"><img src="" alt="GrootnieuwsRadio Blijde Klanken"></div>
+
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/pls/KINK_DNA.pls"><img src="" alt="KINK 80's"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/pls/KINK_90S.pls"><img src="" alt="KINK 90's"></div>
+    <div class="station" role="button" data-stream="https://21293.live.streamtheworld.com/KINK_DISTORTION.mp3"><img src="" alt="KINK Distortion"></div>
+
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR18.mp3"><img src="" alt="Radio 10 60 en 70s Hits"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR20.mp3"><img src="" alt="Radio 10 80's Hits"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR22.mp3"><img src="" alt="Radio 10 90's Hits"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR23.mp3"><img src="" alt="Radio 10 Disco Classics"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR04.mp3"><img src="" alt="Radio 10 Love Songs"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR15.mp3"><img src="" alt="Radio 10 Non-Stop"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR24.mp3"><img src="" alt="Radio 10 Top 4000"></div>
+
+    <div class="station" role="button" data-stream="https://stream.qmusic.nl/nonstop/mp3"><img src="" alt="Q-Music Non-Stop"></div>
+    <div class="station" role="button" data-stream="https://stream.qmusic.nl/top40/mp3"><img src="" alt="Q-Music Top 40"></div>
+    <div class="station" role="button" data-stream="https://stream.qmusic.nl/thema/mp3"><img src="" alt="Q Music Top1000/XMAS/Summer"></div>
+    <div class="station" role="button" data-stream="https://stream.qmusic.nl/nederlandstalig/mp3"><img src="" alt="Q Music Nederlandstalig"></div>
+    <div class="station" role="button" data-stream="https://stream.qmusic.nl/fouteuur/mp3"><img src="" alt="Q Music Foute Uur"></div>
+    <div class="station" role="button" data-stream="https://stream.qmusic.nl/90s-00s/mp3"><img src="" alt="Q Music 90's&amp;00's"></div>
+
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR10.mp3"><img src="" alt="Radio Veronica - Top 1000 Allertijden"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR09.mp3"><img src="" alt="Radio Veronica - Non Stop"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR11.mp3"><img src="" alt="Radio Veronica - Rockradio"></div>
+
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR01.mp3"><img src="" alt="Sky Radio Non-Stop Hits"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR07.mp3"><img src="" alt="Sky Radio Nice &amp; Easy"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR03.mp3"><img src="" alt="Sky Radio Lovesongs"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR24.mp3"><img src="" alt="Sky Radio NonStop @ Work"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR04.mp3"><img src="" alt="Sky Radio 80's Hits"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR05.mp3"><img src="" alt="Sky Radio 90's Hits"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR08.mp3"><img src="" alt="Sky Radio Christmas / Summer"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR28.mp3"><img src="" alt="Sky Radio Pop Up"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SRGSTR15.mp3"><img src="" alt="Sky Radio Smooth Hits"></div>
+
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web11_mp3"><img src="" alt="Slam! WKNDMX"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web12_mp3"><img src="" alt="Slam! The Boom Room"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web10_mp3"><img src="" alt="Slam! NonStop"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web09_mp3"><img src="" alt="Slam! Juize"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web13_mp3"><img src="" alt="Slam! MixMarathon"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web08_mp3"><img src="" alt="Slam! 90's"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web15_mp3"><img src="" alt="Slam! 00's"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web14_mp3"><img src="" alt="Slam! 10's"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/web16_mp3"><img src="" alt="Slam! Housuh in de Pauzuh"></div>
+
+</section>
+
+<div class="masthead__title">🇺🇦️</div>
+<section class="masthead">
+    <div class="station" role="button" data-stream="https://online.hitfm.ua/HitFM"><img src="" alt="Hit FM"></div>
+    <div class="station" role="button" data-stream="https://online.kissfm.ua/KissFM"><img src="" alt="Kiss FM"></div>
+    <div class="station" role="button" data-stream="https://icecastdc.luxnet.ua/lux_mp3_128"><img src="" alt="Люкс FМ"></div>
+    <div class="station" role="button" data-stream="https://online.radioroks.ua/RadioROKS_HD"><img src="" alt="Radio ROCKS Kyiv"></div>
+    <div class="station" role="button" data-stream="https://91.218.212.84:8000/radionv.mp3"><img src="" alt="Радио НВ"></div>
+</section>
+</main>
+
+<div class="player">
+    <audio id="aud" preload="none"></audio>
+    <div class="player__title"><span aria-live="polite">Kies een zender</span> <button aria-label="Sluiten" class="player__close"></button></div>
+    <div class="player__window">
+        <button class="js-play">Play/Pause</button>
+        <input type="range" min="0" max="100" value="100">
+    </div>
+</div>
+<script>
+(function () {
+    'use strict';
+
+    const elStations   = Array.from(document.querySelectorAll('.masthead .station'));
+    const elPlayer     = document.querySelector('.player');
+    const elTitle      = elPlayer.querySelector('.player__title span');
+    const elBtn        = elPlayer.querySelector('.js-play');
+    const elRange      = elPlayer.querySelector('input[type="range"]');
+    const elClose      = elPlayer.querySelector('.player__close');
+    const elAudio      = document.getElementById('aud');
+
+    let objCurrent = null;
+    const strLsVol = 'radio95.volume';
+
+    // Restore volume
+    const intSaved = parseInt(localStorage.getItem(strLsVol), 10);
+    const intVol = Number.isFinite(intSaved) ? Math.min(100, Math.max(0, intSaved)) : 100;
+    elRange.value = String(intVol);
+    elAudio.volume = intVol / 100;
+
+    // Wire station clicks
+    elStations.forEach(function (el) {
+        el.addEventListener('click', function () {
+            const strUrl  = el.getAttribute('data-stream') || '';
+            const strName = (el.querySelector('img')?.getAttribute('alt') || 'Onbekend').trim();
+
+            if (!strUrl) {
+                return;
+            }
+            tuneTo(strUrl, strName);
+        });
+    });
+
+    // Play/Pause
+    elBtn.addEventListener('click', function () {
+        if (!elAudio.src) {
+            return;
+        }
+        if (elAudio.paused) {
+            playSafe();
+        } else {
+            elAudio.pause();
+        }
+    });
+
+    // Volume
+    elRange.addEventListener('input', function () {
+        const intVal = parseInt(elRange.value, 10);
+        const intClamped = Number.isFinite(intVal) ? Math.min(100, Math.max(0, intVal)) : 100;
+        elAudio.volume = intClamped / 100;
+        localStorage.setItem(strLsVol, String(intClamped));
+    });
+
+    // Close
+    if (elClose) {
+        elClose.addEventListener('click', function () {
+            closePlayer();
+        });
+    }
+
+    // Sync button label
+    elAudio.addEventListener('playing', syncBtn);
+    elAudio.addEventListener('pause',   syncBtn);
+    elAudio.addEventListener('ended',   syncBtn);
+    elAudio.addEventListener('error',   function () {
+        elTitle.textContent = 'Er is een fout opgetreden met deze stream.';
+        syncBtn();
+    });
+
+    function tuneTo(strUrl, strName) {
+        objCurrent = { url: strUrl, name: strName };
+
+        // Update UI
+        elTitle.textContent = 'Afstemmen op: ' + strName + '…';
+
+        // Swap source + try to play (click counts as user gesture)
+        elAudio.pause();
+        elAudio.src = strUrl;
+        elAudio.load();
+        elBtn.disabled = false;
+
+        playSafe().then(function () {
+            elTitle.textContent = strName;
+        }).catch(function () {
+            elTitle.textContent = 'Geselecteerd: ' + strName + ' (klik Play)';
+        });
+
+        syncBtn();
+    }
+
+    function playSafe() {
+        try {
+            const p = elAudio.play();
+            if (p && typeof p.then === 'function') {
+                return p;
+            }
+            return Promise.resolve();
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    function closePlayer() {
+        try { elAudio.pause(); } catch (e) {}
+        elAudio.removeAttribute('src');
+        try { elAudio.load(); } catch (e) {}
+        objCurrent = null;
+        elBtn.disabled = true;
+        elTitle.textContent = 'Kies een zender';
+        syncBtn();
+    }
+
+    function syncBtn() {
+        const blnPlaying = !elAudio.paused && !elAudio.ended && elAudio.src;
+        elBtn.textContent = blnPlaying ? 'Pauze' : 'Afspelen';
+    }
+
+    if ('mediaSession' in navigator) {
+        navigator.mediaSession.setActionHandler('play', () => playSafe());
+        navigator.mediaSession.setActionHandler('pause', () => elAudio.pause());
+    }
+})();
+</script>
+
+</body>
+</html>
