@@ -29,6 +29,7 @@
         button { border: none; border-radius: 0; box-sizing: border-box; min-height: 23px; min-width: 75px; padding: 0 12px; background: silver; box-shadow: inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px grey,inset 2px 2px #dfdfdf; }
         button:focus, .station:focus { outline: 1px dotted #000; outline-offset: -4px; }
         button:active, .station:active { box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;  }
+        .station:active img { transform: translateY(2px); }
         .player__window{padding:1rem; gap:1.6rem}
         .player__window button{padding:.8rem 1.6rem;min-height:3rem;min-width:7.5rem}
         .player__window input[type="range"]{width:24rem}
@@ -48,48 +49,48 @@
 <div class="masthead__title"><h1>Online radio luisteren is weer simpel</h1></div>
 <section class="masthead">
     <!-- Publieke Omroep -->
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio1-bb-mp3"><img src="" alt="NPO Radio 1"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio2-bb-mp3"><img src="" alt="NPO Radio 2"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/3fm-bb-mp3"><img src="" alt="NPO 3 FM"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio4-bb-mp3"><img src="" alt="NPO Radio 4"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio5-bb-mp3"><img src="" alt="NPO Radio 5"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-bb-mp3"><img src="" alt="NPO FunX NL"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio1-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/NPO_Radio_1_logo_2014.svg/1200px-NPO_Radio_1_logo_2014.svg.png" alt="NPO Radio 1"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio2-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/NPO_Radio_2_logo.svg/475px-NPO_Radio_2_logo.svg.png" alt="NPO Radio 2"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/3fm-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/NPO_3FM_logo_2020.svg/2560px-NPO_3FM_logo_2020.svg.png" alt="NPO 3 FM"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio4-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/NPO_Radio_4_logo_2014.svg" alt="NPO Radio 4"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio5-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/NPO_Radio_5_logo_2016.svg/1200px-NPO_Radio_5_logo_2016.svg.png" alt="NPO Radio 5"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/NPO_FunX_logo_2024.svg/1024px-NPO_FunX_logo_2024.svg.png" alt="NPO FunX NL"></div>
 
     <!-- Themazenders Publieke Omroep -->
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio2-sterrennl-mp3"><img src="" alt="NPO Sterren nl"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/3fm-serioustalent-mp3"><img src="" alt="NPO 3FM KX"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio6-bb-mp3"><img src="" alt="NPO Soul &amp; Jazz"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/npoblend-bb-mp3"><img src="" alt="NPO BLEND"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-arab-bb-mp3"><img src="" alt="NPO FunX Amsterdam Arab"></div>
-    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-dance-bb-mp3"><img src="" alt="NPO FunX Fissa"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio2-sterrennl-mp3"><img src="https://www.nporadio5.nl/sterrennl/svg/npo_sterrennl_logo.svg" alt="NPO Sterren nl"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/3fm-serioustalent-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/NPO_Campus_logo.svg/640px-NPO_Campus_logo.svg.png" alt="NPO Campus"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/radio6-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8d/NPO_Soul_%26_Jazz_logo_2023.png" alt="NPO Soul &amp; Jazz"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/npoblend-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/NPO_Blend_logo_%28wit%29.svg" alt="NPO BLEND"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-arab-bb-mp3"><img src="https://radioimages.npox.nl/ARAB/image/953a4eb6-e935-451e-8f83-759423afc615/Arab.jpg" alt="NPO FunX Amsterdam Arab"></div>
+    <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-dance-bb-mp3"><img src="https://assets.podcast.npo.nl/feed/thumb/funx-fissa.276.fa35190ec347b060f228d01fe7d5bd58.jpg" alt="NPO FunX Fissa"></div>
     <div class="station" role="button" data-stream="https://icecast.omroep.nl:80/funx-hiphop-bb-mp3"><img src="" alt="NPO FunX Den Haag / Hip Hop"></div>
     <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-latin-bb-mp3"><img src="" alt="NPO FunX Utrecht / Latin"></div>
     <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-reggae-bb-mp3"><img src="" alt="NPO FunX Rotterdam / Afro"></div>
     <div class="station" role="button" data-stream="https://icecast.omroep.nl/funx-slowjamz-bb-mp3"><img src="" alt="NPO FunX Slow Jamz"></div>
 
     <!-- Commerciële radiozenders -->
-    <div class="station" role="button" data-stream="https://stream.100p.nl/100pctnl.mp3.m3u"><img src="" alt="100% NL"></div>
+    <div class="station" role="button" data-stream="https://stream.100p.nl/100pctnl.mp3.m3u"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Logo_100p_NL_2019.png/1200px-Logo_100p_NL_2019.png" alt="100% NL"></div>
     <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/4EVER49.mp3"><img src="" alt="4EVER49 Radio"></div>
     <div class="station" role="button" data-stream="https://stream.gal.io/arrow"><img src="" alt="Arrow Classic Rock"></div>
-    <div class="station" role="button" data-stream="https://28993.live.streamtheworld.com/BNR_NIEUWSRADIO.mp3?dist=other"><img src="" alt="BNR Nieuwsradio"></div>
-    <div class="station" role="button" data-stream="https://28503.live.streamtheworld.com/BNR_BUSINESS_BEATS.mp3"><img src="" alt="BNR Business Beats"></div>
+    <div class="station" role="button" data-stream="https://28993.live.streamtheworld.com/BNR_NIEUWSRADIO.mp3?dist=other"><img src="https://static.bnr.nl/assets/bnr-next/logo.png" alt="BNR Nieuwsradio"></div>
+    <div class="station" role="button" data-stream="https://28503.live.streamtheworld.com/BNR_BUSINESS_BEATS.mp3"><img src="https://bnr-external-prod.imgix.net/0a61342b8c77f3f8cc7616c072d068f1e9f5b68e.png" alt="BNR Business Beats"></div>
     <div class="station" role="button" data-stream="https://ice.cr2.streamzilla.xlcdn.com:8000/sz=efteling=hdstream"><img src="" alt="Efteling Kids Radio"></div>
     <div class="station" role="button" data-stream="https://www.grootnieuwsradio.nl/player/gnr"><img src="" alt="GrootnieuwsRadio"></div>
     <div class="station" role="button" data-stream="https://stream.wildfm.nl/GOD_Radio"><img src="" alt="GOD Radio"></div>
-    <div class="station" role="button" data-stream="https://stream.joe.nl/joe/mp3"><img src="" alt="JOE"></div>
-    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/pls/KINK.pls"><img src="" alt="KINK"></div>
+    <div class="station" role="button" data-stream="https://stream.joe.nl/joe/mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/1/15/JOE_Logo_2023.png" alt="JOE"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/pls/KINK.pls"><img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Kink_FM_logo.svg" alt="KINK"></div>
     <div class="station" role="button" data-stream="https://stream.magicfm.nl/magicfm"><img src="" alt="Magic FM"></div>
     <div class="station" role="button" data-stream="https://stream.qmusic.nl/qmusic/mp3"><img src="" alt="Q-Music"></div>
-    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3"><img src="" alt="Radio 10"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Radio_10_logo_2019.svg/1200px-Radio_10_logo_2019.svg.png" alt="Radio 10"></div>
     <div class="station" role="button" data-stream="https://www.radiocontinu.nl/listen/listenaac.pls"><img src="" alt="Radio Continu"></div>
     <div class="station" role="button" data-stream="https://22553.live.streamtheworld.com/TLPSTR17.mp3"><img src="" alt="Radio Noordzee"></div>
     <div class="station" role="button" data-stream="https://audio-edge-ey5nr.ams.s.radiomast.io/7f5e877e-8c01-4a7b-9435-c8bfd21f25cc"><img src="" alt="Yoursafe"></div>
-    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3"><img src="" alt="Radio 538"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/538_logo.png/1200px-538_logo.png" alt="Radio 538"></div>
     <div class="station" role="button" data-stream="https://87.233.180.73:8000/listen.pls"><img src="" alt="Radio Maria"></div>
-    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/VERONICA.mp3"><img src="" alt="Radio Veronica"></div>
-    <div class="station" role="button" data-stream="https://www.skyradio.nl/player/skyradio.pls"><img src="" alt="Sky Radio"></div>
-    <div class="station" role="button" data-stream="https://stream.slam.nl/slam.m3u"><img src="" alt="Slam!"></div>
-    <div class="station" role="button" data-stream="https://20863.live.streamtheworld.com/SUBLIME.mp3"><img src="" alt="SubLime"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/VERONICA.mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Radio-Veronica-logo.png" alt="Radio Veronica"></div>
+    <div class="station" role="button" data-stream="https://www.skyradio.nl/player/skyradio.pls"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Sky_Radio_logo_2019.png" alt="Sky Radio"></div>
+    <div class="station" role="button" data-stream="https://stream.slam.nl/slam.m3u"><img src="https://api.radioveronica.nl/media/32tlka1t/slam.jpg?format=webp" alt="Slam!"></div>
+    <div class="station" role="button" data-stream="https://20863.live.streamtheworld.com/SUBLIME.mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Sublime_FM_logo_2018.png" alt="SubLime"></div>
     <div class="station" role="button" data-stream="https://stream.ujala.nl/ujala"><img src="" alt="Ujala"></div>
     <div class="station" role="button" data-stream="https://stream.viberadio.nl/viberadio"><img src="" alt="Vibe Radio"></div>
 
@@ -125,7 +126,7 @@
     <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR15.mp3"><img src="" alt="Radio 10 Non-Stop"></div>
     <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/TLPSTR24.mp3"><img src="" alt="Radio 10 Top 4000"></div>
 
-    <div class="station" role="button" data-stream="https://stream.qmusic.nl/nonstop/mp3"><img src="" alt="Q-Music Non-Stop"></div>
+    <div class="station" role="button" data-stream="https://stream.qmusic.nl/nonstop/mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Qmusic_logo.svg/1200px-Qmusic_logo.svg.png" alt="Q-Music Non-Stop"></div>
     <div class="station" role="button" data-stream="https://stream.qmusic.nl/top40/mp3"><img src="" alt="Q-Music Top 40"></div>
     <div class="station" role="button" data-stream="https://stream.qmusic.nl/thema/mp3"><img src="" alt="Q Music Top1000/XMAS/Summer"></div>
     <div class="station" role="button" data-stream="https://stream.qmusic.nl/nederlandstalig/mp3"><img src="" alt="Q Music Nederlandstalig"></div>
@@ -158,6 +159,68 @@
 
 </section>
 
+<div class="masthead__title">Regionaal</div>
+<section class="masthead">
+    <div class="station" role="button" data-stream="https://stream.omroepflevoland.nl/icecast/omroepflevoland/stream1"><img src="https://www.omroepflevoland.nl/assets/assets/img/social/ogimage.jpg" alt="Omroep Flevoland"></div>
+    <div class="station" role="button" data-stream="http://d2e9xgjjdd9cr5.cloudfront.net/icecast/rijnmond/radio-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/7/76/RTV_Rijnmond.png" alt="RTV Rijnmond"></div>
+    <div class="station" role="button" data-stream="http://icecast.stream.bbvms.com/omroepwest_radio"><img src="https://s.regiogroei.cloud/img/brand-logos/logo_west_og.png" alt="Radio West"></div>
+    <div class="station" role="button" data-stream="https://ice.cr6.streamzilla.xlcdn.com:8000/sz=nhnieuws=NHRadio_mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/NH_Nieuws_logo_2022.svg/1200px-NH_Nieuws_logo_2022.svg.png" alt="NH Radio"></div>
+    <div class="station" role="button" data-stream="https://media.rtvutrecht.nl/radiomutrecht-bb-mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/RTV_Utrecht_logo.png" alt="RTV Utrecht"></div>
+    <div class="station" role="button" data-stream="https://d3isaxd2t6q8zm.cloudfront.net/icecast/omroepzeeland/omroepzeeland_radio"><img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Logo_omroep_Zeeland.png" alt="Omroep Zeeland"></div>
+    <div class="station" role="button" data-stream="http://av.omroepbrabant.nl/icecast/omroepbrabant/mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/1/16/Omroep_Brabant_Logo.jpg" alt="Omroep Brabant"></div>
+    <div class="station" role="button" data-stream="https://d34pj260kw1xmk.cloudfront.net/icecast/l1/radio-bb-mp3"><img src="https://radiowereld.nl/wp-content/uploads/2024/03/L1-Limburg-logo-2024-1000x417-1.jpg" alt="L1 Radio"></div>
+    <div class="station" role="button" data-stream="https://d2od87akyl46nm.cloudfront.net/icecast/omroepgelderland/radiogelderland"><img src="https://upload.wikimedia.org/wikipedia/commons/0/09/Omroep_Gelderland.png" alt="Omroep Gelderland"></div>
+    <div class="station" role="button" data-stream="https://streams.rtvoost.nl/audio/oost/mp3"><img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Logo_RTV_Oost.png" alt="RTV Oost"></div>
+    <div class="station" role="button" data-stream="https://cdn.rtvdrenthe.nl/icecast/rtvdrenthe/rtvradio"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Logo_RTV_Drenthe.svg" alt="RTV Drenthe"></div>
+    <div class="station" role="button" data-stream="https://media.rtvnoord.nl/icecast/rtvnoord/radio"><img src="https://s.regiogroei.cloud/img/brand-logos/logo_rtvnoord.png" alt="RTV Noord"></div>
+    <div class="station" role="button" data-stream="https://d3pvma9xb2775h.cloudfront.net/icecast/omropfryslan/radio.mp3"><img src="https://adverteren.omropfryslan.nl/wp-content/uploads/2021/01/omrop_fryslan_logo.jpg" alt="Omrop Fryslân"></div>
+</section>
+
+<div class="masthead__title">Lokaal</div>
+<section class="masthead">
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/ridderk/mp3-192/nlpo.stream.vip/"><img src="https://www.rtvridderkerk.nl/testwp/wp-content/uploads/2018/05/RTV-Ridderkerk-logo-e1580909459717.png" alt="RTV Ridderkerk"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/radiomer/mp3-192/nlpo/"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQgnkL8p0XfnOFgjK6PeKhATZbzO5-nwNd6A&amp;s" alt="MeerRadio"></div>
+    <div class="station" role="button" data-stream="https://radioaalsmeer.nl:8443/live"><img src="https://radioaalsmeer.nl/wp-content/themes/radioaalsmeer/img/RA-FB-image.png" alt="Radio Aalsmeer"></div>
+    <div class="station" role="button" data-stream="http://84.22.99.112:80/beverwijk"><img src="https://www.radiobeverwijk.nl/fileadmin/templates/images/logo-radio-beverwijk.png" alt="Radio Beverwijk"></div>
+    <div class="station" role="button" data-stream="http://stream.zxp.nl:8000/radiopurmerend_bb"><img src="https://rtvpurmerend.nl/rtvpurmerend_nl/images/logo.svg" alt="Radio Purmerend"></div>
+    <div class="station" role="button" data-stream="https://players.rcast.net/stream/65402.mp3"><img src="https://www.dichtbijhetnieuws.nl/wp-content/uploads/2020/05/dichtbijhetnieuws2-300x199.png" alt="Dichtbij - Het nieuws"></div>
+    <div class="station" role="button" data-stream="https://ssl.feelgoodradio.eu/proxy/feelgoodradio/stream"><img src="https://feelgoodradio.nl/wp-content/uploads/2023/07/radio-logo.png" alt="Feel Good Radio"></div>
+    <div class="station" role="button" data-stream="https://msic.mx-cd.net/234-2008284/Stadsradio_Delft"><img src="https://static.omroepdelft.nl/uploads/c6/ff/c6ffc77b2cf3c12b4c50fbb1128b181c.jpeg" alt="Omroep Delft"></div>
+    <div class="station" role="button" data-stream="http://live.radiocapelle.nl:8000/"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRstLbyLd9pF3NBwmgj7O-geRn3ORbIOoSPYA&amp;s" alt="Radio Capelle"></div>
+    <div class="station" role="button" data-stream="https://stream2.mfmstreaming.nl/8020/stream"><img src="https://rtvmiddenholland.nl/wp-content/uploads/2024/03/GSLogo2022.jpg" alt="RTV Gouwestad"></div>
+    <div class="station" role="button" data-stream="https://securestream2.digipal.nl:1805/;stream.mp3"><img src="https://rtvhollandsmidden.nl/wp-content/uploads/2023/11/logo-rtvhm.png" alt="RTV Hollands Midden"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/harl105/mp3-192/nlpo.stream.vip/"><img src="https://haarlem105.nl/wp-content/uploads/2019/09/H105-logo3x.svg" alt="Haarlem 105"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/alphen/mp3-192/nlpo/"><img src="https://www.studioalphen.nl/assets/img/logo.svg" alt="Studio Alphen"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/glowfm/mp3-192/nlpo.stream.vip/"><img src="https://www.glowfm.nl/img/logo.svg" alt="Glow FM"></div>
+    <div class="station" role="button" data-stream="https://www.rtvhorizon.nl/radiostream/mp3"><img src="https://www.rtvhorizon.nl/wp-content/uploads/2019/01/retinalogo-300x99.png" alt="RTV Horizon"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/stud040/mp3-192/nlpo.stream.vip/"><img src="https://studio040.nl/logos/STUDIO_040-light.svg" alt="Studio 040"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/venray/mp3-192/nlpo.stream.vip/"><img src="https://www.omroepvenray.nl/images/demo/logo/footer_logo.png" alt="Omroep Venray"></div>
+    <div class="station" role="button" data-stream="https://stream.rtvmaastricht.nl/rtv/radio_audio/icecast.audio"><img src="https://rtvmaastricht.nl/rtvmaastricht_nl/images/logo.png" alt="RTV Maastricht"></div>
+    <div class="station" role="button" data-stream="https://stream.rtvparkstad.nl/rtvparkstad.mp3"><img src="https://rtvparkstad.nl/wp-content/uploads/2022/09/RTVparkstadLogoColored.png" alt="RTV Parkstad"></div>
+    <div class="station" role="button" data-stream="http://weertfm.mooo.com:9000/wfm3"><img src="https://weertfm.nl/wp-content/uploads/2024/04/wfm-logo.png" alt="Weert FM"></div>
+    <div class="station" role="button" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/GNR.mp3"><img src="https://new-api.grootnieuwsradio.nl/cache/i/0/images/1.w288.r1-1.b81bf5e.q90.webp" alt="Groot Nieuws Radio"></div>
+    <div class="station" role="button" data-stream="https://urk.fm/urkfm-hoog.m4a"><img src="https://storage.urkfm.nl/website/2025/03/urkfm-logo-1.webp" alt="Urk FM"></div>
+    <div class="station" role="button" data-stream="https://stream.grunn.fm/grunnfm"><img src="https://www.grunn.fm/wp-content/themes/grunn/images/logo2.png" alt="Grunn FM"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/oogfm/mp3-192/nlpo.stream.vip/"><img src="https://www.oogtv.nl/wp-content/uploads/2019/06/OOG_logo-1280x720.png" alt="OOG Radio"></div>
+    <div class="station" role="button" data-stream="http://stream.frysk.fm/fryskfm"><img src="https://www.frysk.fm/wp-content/themes/waterstad/images/logo2.png" alt="Frysk FM"></div>
+    <div class="station" role="button" data-stream="https://streams.rtvvechtdal.nl/VechtdalFM.mp3"><img src="https://rtvvechtdal.nl/player/tmp/images/logo.1569176725.png" alt="Vechtdal FM"></div>
+    <div class="station" role="button" data-stream="https://stream.stream.delivery/gl8media"><img src="https://gl8.nl/wp-content/themes/bureauvet/images/logo.jpg" alt="GL8"></div>
+    <div class="station" role="button" data-stream="https://ms3ic.mx-cd.net/105-661267/Slingeland_FM"><img src="https://www.maxx-xs.nl/images/assets/f/5/f5dd50a8bf726af4eabf2d8a6856f344/ART/art_01.jpg" alt="RTV Slingeland"></div>
+    <div class="station" role="button" data-stream="https://stream.waterstadfm.nl/waterstadfm"><img src="https://waterstadfm.nl/wp-content/themes/waterstad/images/logo.svg" alt="WaterstadFM"></div>
+    <div class="station" role="button" data-stream="https://mediaserv68.live-streams.nl:18019/stream"><img src="https://rtvtynaarlo.nl/wp-content/uploads/2024/02/RTV-Tynaarlo-full.jpg" alt="Tynaarlo lokaal"></div>
+    <div class="station" role="button" data-stream="http://server-20.stream-server.nl:8818/;?.mp3"><img src="https://hofstreek.nl/wp-content/uploads/2022/09/logoadsf-300x157-1.png" alt="Hofstreek FM"></div>
+    <div class="station" role="button" data-stream="https://stream.radionl.fm/radionl"><img src="https://radionl.fm/wp-content/uploads/2024/10/logo-RADIONL-1.png" alt="RadioNL"></div>
+    <div class="station" role="button" data-stream="https://server-26.stream-server.nl:8400/stream"><img src="https://www.rivierenlandradio.nl/player/RivierenlandRadioPlayer.png" alt="Rivierenland Radio"></div>
+    <div class="station" role="button" data-stream="https://stream.stream.delivery/rn7"><img src="https://www.rn7.nl/logos/RN7-light.svg" alt="RN7"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/connectfm/mp3-192/nlpo.stream.vip/"><img src="https://www.rtvconnect.nl/logos/RTV-light.svg" alt="RTV Connect"></div>
+    <div class="station" role="button" data-stream="https://msic.mx-cd.net/262-2600790/Radio_Nunspeet"><img src="https://cdn.nieuwsned.nl/b6d767d2f8ed5d21a44b0e5886680cb9/2023/08/22/11/21/25/rtvnunspeet.png" alt="RTV Nunspeet"></div>
+    <div class="station" role="button" data-stream="https://picy.studiorhedenlive.nl/str"><img src="https://studiorheden.nl/srnew19/wp-content/uploads/2020/03/LogoStudioRheden_trans4.png" alt="Studio Rheden"></div>
+    <div class="station" role="button" data-stream="https://server-51.stream-server.nl:18438/stream"><img src="https://veluwefm.nl/wp-content/uploads/2021/04/veluwe_fm_logo.png" alt="Veluwe FM"></div>
+    <div class="station" role="button" data-stream="https://live.eemland1.nl/radio"><img src="https://www.eemland1.nl/wp-content/uploads/Eemland1_rgb@1000px-1-696x372.png" alt="Eemland 1"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/roulette/mp3-192/nlpo.stream.vip/"><img src="https://roulettefm.nl/roulettefm_nl/images/logo.svg" alt="Roulette FM"></div>
+    <div class="station" role="button" data-stream="https://nlpo.stream.vip/slotstad/mp3-192/nlpo.stream.vip/"><img src="https://slotstad.nl/slotstad_nl/images/logo.png" alt="Slotstad RTV"></div>
+</section>
+
 <div class="masthead__title">🇺🇦️</div>
 <section class="masthead">
     <div class="station" role="button" data-stream="https://online.hitfm.ua/HitFM"><img src="" alt="Hit FM"></div>
@@ -166,6 +229,7 @@
     <div class="station" role="button" data-stream="https://online.radioroks.ua/RadioROKS_HD"><img src="" alt="Radio ROCKS Kyiv"></div>
     <div class="station" role="button" data-stream="https://91.218.212.84:8000/radionv.mp3"><img src="" alt="Радио НВ"></div>
 </section>
+
 </main>
 
 <div class="player">
