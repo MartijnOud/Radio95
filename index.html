@@ -7,8 +7,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radio 95 - Een klik naar je favoriete radio</title>
 <meta name="description" content="Radio luisteren hoeft niet ingewikkeld te zijn. Online radio is weer simpel en snel.">
+
 <style>
-*, ::after, ::before {
+:root {
+    --shadow-raised: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+    --shadow-pressed: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+    --range-track-shadow: 1px 0 0 #fff, 1px 1px 0 #fff, 0 1px 0 #fff, -1px 0 0 darkgrey, -1px -1px 0 darkgrey, 0 -1px 0 darkgrey, -1px 1px 0 #fff, 1px -1px darkgrey;
+    --range-thumb-background: var(--icon-thumb) center / contain no-repeat;
+}
+*, ::before, ::after {
     box-sizing: border-box;
 }
 html {
@@ -26,9 +33,6 @@ main {
     padding: 2rem 0;
 }
 .page-title {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     padding: 2rem 2.5rem;
     color: #fff;
     text-align: center;
@@ -38,11 +42,7 @@ main {
     font-size: clamp(2.2rem, 4vw, 3.4rem);
 }
 .masthead__title {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     padding: 1.8rem 2.5rem 1rem;
-    width: 100%;
     color: #fff;
     text-align: center;
 }
@@ -58,15 +58,13 @@ main {
     padding: 1rem 2.5rem;
 }
 .station {
-    display: block;
-    width: 100%;
     min-width: 0;
     min-height: 0;
     padding: 1rem;
     border: 2px solid #004e4e;
     border-radius: 4px;
     background: #bcbebd;
-    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+    box-shadow: var(--shadow-raised);
     cursor: pointer;
     transition: background-color 90ms cubic-bezier(.4, 0, .2, 1), box-shadow 90ms cubic-bezier(.4, 0, .2, 1);
 }
@@ -74,51 +72,57 @@ main {
     background: #ccd3d3;
 }
 .station:active {
-    box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+    box-shadow: var(--shadow-pressed);
 }
-.station:active img,.station:active .station__fallback {
+.station:active img,
+.station:active .station__fallback {
     transform: translateY(2px);
 }
-.station img,.station__fallback {
+.station img,
+.station__fallback {
+    width: 100%;
+    height: 48px;
+}
+.station img {
+    display: block;
+    object-fit: contain;
+}
+.station__fallback {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
-    height: 48px;
-    object-fit: contain;
-    text-align: center;
-}
-.station__fallback {
     padding: 0 .6rem;
     overflow: hidden;
     color: #333;
     font-size: 1.3rem;
     line-height: 1.2;
+    text-align: center;
 }
 .status {
     margin: 1rem 2.5rem;
     padding: 1rem 1.2rem;
     background: #c0c0c0;
-    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+    box-shadow: var(--shadow-raised);
 }
 .player {
     position: sticky;
     bottom: 5px;
     max-width: 800px;
     margin: 0 auto;
-    background: #c0c0c0;
-    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
     padding: 3px;
+    background: #c0c0c0;
+    box-shadow: var(--shadow-raised);
 }
 .player__title {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 1rem 1.5rem;
     background: #000080;
     color: #fff;
-    padding: 1rem 1.5rem;
 }
-.player__title .player__close,.player__title button[aria-label="Sluiten"] {
+.player__title .player__close,
+.player__title button[aria-label="Sluiten"] {
     display: block;
     width: 1.6rem;
     height: 1.4rem;
@@ -131,13 +135,11 @@ main {
     background-image: var(--icon-close);
     background-position: center;
     background-repeat: no-repeat;
-    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff;
+    box-shadow: var(--shadow-raised);
 }
-.player__title .player__close:active,.player__title button[aria-label="Sluiten"]:active {
-    box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
-}
-.player__title .player__close:focus,.player__title button[aria-label="Sluiten"]:focus {
-    outline: none;
+.player__title .player__close:active,
+.player__title button[aria-label="Sluiten"]:active {
+    box-shadow: var(--shadow-pressed);
 }
 .player__window {
     display: flex;
@@ -150,25 +152,22 @@ main {
     min-width: 7.5rem;
     min-height: 3rem;
 }
-.player__window input[type="range"] {
-    width: 24rem;
-}
 button {
+    min-width: 75px;
+    min-height: 23px;
+    padding: 0 12px;
     border: none;
     border-radius: 0;
-    box-sizing: border-box;
-    min-height: 23px;
-    min-width: 75px;
-    padding: 0 12px;
-    background: silver;
+    background: #c0c0c0;
     box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px grey, inset 2px 2px #dfdfdf;
 }
-button:focus,.station:focus {
-    outline: 1px dotted #000;
-    outline-offset: -4px;
+button:focus,
+.station:focus {
+    outline: 2px dotted #000;
+    outline-offset: 4px;
 }
 button:active {
-    box-shadow: inset -1px -1px #ffffff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+    box-shadow: var(--shadow-pressed);
 }
 .player__icon {
     display: inline-flex;
@@ -178,13 +177,11 @@ button:active {
     height: 1.8rem;
 }
 .player__icon svg {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: 100%;
+    height: 100%;
     fill: currentColor;
 }
 input[type="range"] {
-    -webkit-appearance: none;
-    -moz-appearance: none;
     appearance: none;
     width: 24rem;
     height: 3rem;
@@ -199,7 +196,7 @@ input[type="range"]::-webkit-slider-runnable-track {
     background: #000;
     border-right: 1px solid grey;
     border-bottom: 1px solid grey;
-    box-shadow: 1px 0 0 #fff, 1px 1px 0 #fff, 0 1px 0 #fff, -1px 0 0 darkgrey, -1px -1px 0 darkgrey, 0 -1px 0 darkgrey, -1px 1px 0 #fff, 1px -1px darkgrey;
+    box-shadow: var(--range-track-shadow);
 }
 input[type="range"]::-moz-range-track {
     width: 100%;
@@ -208,7 +205,7 @@ input[type="range"]::-moz-range-track {
     background: #000;
     border-right: 1px solid grey;
     border-bottom: 1px solid grey;
-    box-shadow: 1px 0 0 #fff, 1px 1px 0 #fff, 0 1px 0 #fff, -1px 0 0 darkgrey, -1px -1px 0 darkgrey, 0 -1px 0 darkgrey, -1px 1px 0 #fff, 1px -1px darkgrey;
+    box-shadow: var(--range-track-shadow);
 }
 input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -216,8 +213,7 @@ input[type="range"]::-webkit-slider-thumb {
     height: 2.1rem;
     border: 0;
     border-radius: 0;
-    background: var(--icon-thumb) no-repeat center;
-    background-size: contain;
+    background: var(--range-thumb-background);
     transform: translateY(-1rem);
 }
 input[type="range"]::-moz-range-thumb {
@@ -225,17 +221,7 @@ input[type="range"]::-moz-range-thumb {
     height: 2.1rem;
     border: 0;
     border-radius: 0;
-    background: var(--icon-thumb) no-repeat center;
-    background-size: contain;
-}
-input[type="range"]::-ms-thumb {
-    width: 1.1rem;
-    height: 2.1rem;
-    border: 0;
-    border-radius: 0;
-    background: var(--icon-thumb) no-repeat center;
-    background-size: contain;
-    transform: translateY(-.2rem);
+    background: var(--range-thumb-background);
 }
 input[type="range"]:focus-visible {
     outline: 1px dotted #000;
