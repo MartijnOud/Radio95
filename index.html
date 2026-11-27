@@ -117,9 +117,39 @@ main {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     padding: 1rem 1.5rem;
     background: #000080;
     color: #fff;
+}
+.player__caption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    flex: 1;
+    min-width: 0;
+}
+.player__station {
+    flex: 0 0 auto;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.player__track-viewport {
+    min-width: 0;
+    overflow: hidden;
+}
+.player__track {
+    display: inline-block;
+    white-space: nowrap;
+}
+.player__station,
+.player__title-divider,
+.player__track-viewport {
+    cursor: text;
+    user-select: text;
+}
+.player__caption--with-track .player__station {
+    max-width: 65%;
 }
 .player__title .player__close,
 .player__title button[aria-label="Sluiten"] {
@@ -128,6 +158,7 @@ main {
     height: 1.4rem;
     min-width: 1.6rem;
     min-height: 1.4rem;
+    flex: none;
     padding: 1rem;
     border: 0;
     border-radius: 0;
@@ -246,42 +277,66 @@ input[type="range"]:disabled {
 </head>
 <body>
 
-<!-- Required: name, stream. Optional: image, category. -->
+<!--
+Required
+    name
+    stream
+
+Optional
+    image
+    category
+    now_playing
+    now_playing_format (npo, triton, tavr)
+-->
 <stations hidden>
 [
 {
     "name": "NPO Radio 1",
     "stream": "https://icecast.omroep.nl/radio1-bb-mp3",
+    "now_playing": "https://www.nporadio1.nl/api/tracks",
+    "now_playing_format": "npo",
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/NPO_Radio_1_logo_2014.svg",
 },
 {
     "name": "NPO Radio 2",
     "stream": "https://icecast.omroep.nl/radio2-bb-mp3",
+    "now_playing": "https://www.nporadio2.nl/api/tracks",
+    "now_playing_format": "npo",
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f4/NPO_Radio_2_logo.svg",
 },
 {
     "name": "NPO 3 FM",
     "stream": "https://icecast.omroep.nl/3fm-bb-mp3",
+    "now_playing": "https://www.npo3fm.nl/api/tracks",
+    "now_playing_format": "npo",
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/NPO_3FM_logo_2020.svg",
 },
 {
     "name": "NPO Radio 4",
     "stream": "https://icecast.omroep.nl/radio4-bb-mp3",
+    "now_playing": "https://www.npoklassiek.nl/api/tracks",
+    "now_playing_format": "npo",
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/NPO_Radio_4_logo_2014.svg",
 },
 {
     "name": "NPO Radio 5",
     "stream": "https://icecast.omroep.nl/radio5-bb-mp3",
+    "now_playing": "https://www.nporadio5.nl/api/tracks",
+    "now_playing_format": "npo",
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/08/NPO_Radio_5_logo_2016.svg",
 },
 {
     "name": "NPO FunX NL",
     "stream": "https://icecast.omroep.nl/funx-bb-mp3",
+    "now_playing": "https://www.funx.nl/api/tracks",
+    "now_playing_format": "npo",
     "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/NPO_FunX_logo_2024.svg",
 },
 {
     "name": "100% NL",
     "stream": "https://stream.100p.nl/100pctnl.mp3.m3u",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=100PNL_MP3&numberToFetch=1&eventType=track",
+    "now_playing_format": "triton",
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Logo_100p_NL_2019.png",
 },
 {
@@ -292,11 +347,13 @@ input[type="range"]:disabled {
 {
     "name": "BNR Nieuwsradio",
     "stream": "https://28993.live.streamtheworld.com/BNR_NIEUWSRADIO.mp3?dist=other",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=BNR_NIEUWSRADIO&numberToFetch=1&eventType=track",
     "image": "https://static.bnr.nl/assets/bnr-next/logo.png",
 },
 {
     "name": "BNR Business Beats",
     "stream": "https://28503.live.streamtheworld.com/BNR_BUSINESS_BEATS.mp3",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=BNR_BUSINESS_BEATS&numberToFetch=1&eventType=track",
     "image": "https://bnr-external-prod.imgix.net/0a61342b8c77f3f8cc7616c072d068f1e9f5b68e.png",
 },
 {
@@ -306,8 +363,10 @@ input[type="range"]:disabled {
 },
 {
     "name": "KINK",
-    "stream": "https://playerservices.streamtheworld.com/pls/KINK.pls",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Kink_FM_logo.svg",
+    "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/KINK.mp3",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=KINK&numberToFetch=1&eventType=track",
+    "now_playing_format": "triton",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Kink_FM_logo.svg"
 },
 {
     "name": "Q-Music",
@@ -317,31 +376,43 @@ input[type="range"]:disabled {
 {
     "name": "Radio 10",
     "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO10.mp3",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=RADIO10&numberToFetch=1&eventType=track",
+    "now_playing_format": "triton",
     "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Radio_10_logo_2019.svg",
 },
 {
     "name": "Radio 538",
     "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO538.mp3",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=RADIO538&numberToFetch=1&eventType=track",
+    "now_playing_format": "triton",
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/538_logo.png",
 },
 {
     "name": "Radio Veronica",
     "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/VERONICA.mp3",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=VERONICA&numberToFetch=1&eventType=track",
+    "now_playing_format": "triton",
     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Radio-Veronica-logo.png",
 },
 {
     "name": "Sky Radio",
-    "stream": "https://www.skyradio.nl/player/skyradio.pls",
+    "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/SKYRADIO.mp3",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=SKYRADIO&numberToFetch=1&eventType=track",
+    "now_playing_format": "triton",
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Sky_Radio_logo_2019.png",
 },
 {
     "name": "Slam!",
     "stream": "https://stream.slam.nl/slam.m3u",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=SLAM_MP3&numberToFetch=1&eventType=track",
+    "now_playing_format": "triton",
     "image": "https://api.radioveronica.nl/media/32tlka1t/slam.jpg?format=webp",
 },
 {
     "name": "SubLime",
-    "stream": "https://20863.live.streamtheworld.com/SUBLIME.mp3",
+    "stream": "https://playerservices.streamtheworld.com/api/livestream-redirect/SUBLIME.mp3",
+    "now_playing": "https://np.tritondigital.com/public/nowplaying?mountName=SUBLIME&numberToFetch=1&eventType=track",
+    "now_playing_format": "triton",
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/36/Sublime_FM_logo_2018.png",
 },
 {
@@ -425,12 +496,16 @@ input[type="range"]:disabled {
 {
     "name": "Hit FM",
     "stream": "https://online.hitfm.ua/HitFM",
+    "now_playing": "https://o.tavr.media/hit",
+    "now_playing_format": "tavr",
     "image": "https://www.hitfm.ua/static/img/HitFM_logo_85x85_white.png",
     "category": "🇺🇦️"
 },
 {
     "name": "Kiss FM",
     "stream": "https://online.kissfm.ua/KissFM",
+    "now_playing": "https://o.tavr.media/kiss",
+    "now_playing_format": "tavr",
     "image": "https://www.kissfm.ua/static/img/kissfm_bigger_logo_top.png",
     "category": "🇺🇦️"
 },
@@ -443,6 +518,8 @@ input[type="range"]:disabled {
 {
     "name": "Radio ROCKS Kyiv",
     "stream": "https://online.radioroks.ua/RadioROKS_HD",
+    "now_playing": "https://o.tavr.media/roks",
+    "now_playing_format": "tavr",
     "image": "https://www.radioroks.ua/static/img/main/logo.png",
     "category": "🇺🇦️"
 },
@@ -464,7 +541,10 @@ input[type="range"]:disabled {
 
 <div class="player">
     <audio id="aud" preload="none"></audio>
-    <div class="player__title"><span aria-live="polite">Kies een zender</span> <button aria-label="Sluiten" class="player__close"></button></div>
+    <div class="player__title">
+        <span class="player__caption" aria-live="polite"><span class="player__station">Kies een zender</span><span class="player__title-divider" aria-hidden="true" hidden>|</span><span class="player__track-viewport" hidden><span class="player__track"></span></span></span>
+        <button aria-label="Sluiten" class="player__close"></button>
+    </div>
     <div class="player__window">
         <button class="js-play" aria-label="Afspelen" disabled><span class="player__icon" aria-hidden="true"></span></button>
         <input type="range" min="0" max="100" value="100">
@@ -485,12 +565,23 @@ input[type="range"]:disabled {
     const root = document.getElementById('stations-root');
     const player = document.querySelector('.player');
     const titleBar = player.querySelector('.player__title');
-    const title = titleBar.querySelector('span');
+    const caption = titleBar.querySelector('.player__caption');
+    const title = caption.querySelector('.player__station');
+    const titleDivider = caption.querySelector('.player__title-divider');
+    const trackViewport = caption.querySelector('.player__track-viewport');
+    const trackTitle = caption.querySelector('.player__track');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const playButton = player.querySelector('.js-play');
     const playIcon = playButton.querySelector('.player__icon');
     const volume = player.querySelector('input[type="range"]');
     const closeButton = player.querySelector('.player__close');
     const audio = document.getElementById('aud');
+    const stationButtons = new WeakMap();
+    let selectedStation;
+    let nowPlayingRequest;
+    let nowPlayingTimer;
+    let trackAnimation;
+    let scrollDistance = 0;
 
     document.documentElement.style.setProperty('--icon-close', 'url("data:image/svg+xml;utf8,' + encodeURIComponent(ICONS.close) + '")');
     document.documentElement.style.setProperty('--icon-thumb', 'url("data:image/svg+xml;utf8,' + encodeURIComponent(ICONS.thumb) + '")');
@@ -501,7 +592,49 @@ input[type="range"]:disabled {
         renderStations(readStations());
         setupPlayer();
         setupDrag();
+        new ResizeObserver(updateTrackAnimation).observe(trackViewport);
+        reducedMotion.addEventListener('change', updateTrackAnimation);
         updatePlayButton();
+    }
+
+    function setPlayerTitle(station, track = '') {
+        if (title.textContent !== station) {
+            title.textContent = station;
+        }
+        if (trackTitle.textContent === track) {
+            return;
+        }
+
+        trackAnimation?.cancel();
+        trackAnimation = undefined;
+        scrollDistance = 0;
+        trackTitle.textContent = track;
+        titleDivider.hidden = trackViewport.hidden = !track;
+        caption.classList.toggle('player__caption--with-track', Boolean(track));
+        updateTrackAnimation();
+    }
+
+    function updateTrackAnimation() {
+        const distance = trackViewport.hidden || reducedMotion.matches
+            ? 0
+            : Math.max(0, trackTitle.offsetWidth - trackViewport.clientWidth);
+        if (distance === scrollDistance) {
+            return;
+        }
+
+        trackAnimation?.cancel();
+        scrollDistance = distance;
+        if (distance > 0) {
+            const pause = 2500;
+            const duration = 2 * pause + distance * 1000 / 35;
+            const end = 'translateX(-' + distance + 'px)';
+            trackAnimation = trackTitle.animate([
+                { transform: 'translateX(0)', offset: 0 },
+                { transform: 'translateX(0)', offset: pause / duration },
+                { transform: end, offset: 1 - pause / duration },
+                { transform: end, offset: 1 }
+            ], { duration, iterations: Infinity });
+        }
     }
 
     function readStations() {
@@ -521,6 +654,8 @@ input[type="range"]:disabled {
                     return {
                         name: station.name.trim(),
                         stream: station.stream.trim(),
+                        now_playing: typeof station.now_playing === 'string' ? station.now_playing.trim() : '',
+                        now_playing_format: typeof station.now_playing_format === 'string' ? station.now_playing_format.trim() : '',
                         image: typeof station.image === 'string' ? station.image.trim() : '',
                         category: typeof station.category === 'string' ? station.category.trim() : ''
                     };
@@ -585,8 +720,7 @@ input[type="range"]:disabled {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'station';
-        button.dataset.stream = station.stream;
-        button.dataset.name = station.name;
+        stationButtons.set(button, station);
 
         if (station.image) {
             const image = document.createElement('img');
@@ -606,12 +740,10 @@ input[type="range"]:disabled {
 
     function setupPlayer() {
         root.addEventListener('click', function (event) {
-            const station = event.target.closest('.station');
-            if (!station) {
-                return;
+            const station = stationButtons.get(event.target.closest('.station'));
+            if (station) {
+                tuneTo(station);
             }
-
-            tuneTo(station.dataset.stream || '', station.dataset.name || 'Onbekend');
         });
 
         playButton.addEventListener('click', function () {
@@ -634,11 +766,26 @@ input[type="range"]:disabled {
 
         closeButton.addEventListener('click', closePlayer);
 
-        audio.addEventListener('playing', updatePlayButton);
-        audio.addEventListener('pause', updatePlayButton);
-        audio.addEventListener('ended', updatePlayButton);
+        audio.addEventListener('playing', function () {
+            updatePlayButton();
+            if (!selectedStation || audio.paused || nowPlayingRequest) {
+                return;
+            }
+
+            setPlayerTitle(selectedStation.name);
+            if (selectedStation.now_playing) {
+                nowPlayingRequest = new AbortController();
+                refreshNowPlaying(selectedStation, nowPlayingRequest.signal);
+            }
+        });
+        audio.addEventListener('pause', resetPlaybackTitle);
+        audio.addEventListener('ended', resetPlaybackTitle);
         audio.addEventListener('error', function () {
-            title.textContent = 'Er is een fout opgetreden met deze stream.';
+            if (!selectedStation || !audio.error || (!audio.paused && !audio.ended)) {
+                return;
+            }
+            stopNowPlaying();
+            setPlayerTitle('Er is een fout opgetreden met deze stream.');
             updatePlayButton();
         });
 
@@ -648,24 +795,105 @@ input[type="range"]:disabled {
         }
     }
 
-    function tuneTo(stream, name) {
-        if (!stream) {
-            return;
-        }
-
-        title.textContent = 'Afstemmen op: ' + name + '...';
+    function tuneTo(station) {
+        stopNowPlaying();
         audio.pause();
-        audio.src = stream;
+        const selection = { ...station };
+        selectedStation = selection;
+        setPlayerTitle('Afstemmen op: ' + selection.name + '...');
+        audio.src = selection.stream;
         audio.load();
         playButton.disabled = false;
 
-        playCurrent().then(function () {
-            title.textContent = name;
-        }).catch(function () {
-            title.textContent = 'Geselecteerd: ' + name + ' (klik Play)';
+        playCurrent().catch(function () {
+            if (selectedStation === selection && audio.paused && !audio.error) {
+                setPlayerTitle('Geselecteerd: ' + selection.name + ' (klik Play)');
+            }
         });
 
         updatePlayButton();
+    }
+
+    async function refreshNowPlaying(station, signal) {
+        let track = '';
+        try {
+            const response = await fetch(station.now_playing, { signal, cache: 'no-cache' });
+            if (response.ok) {
+                track = await readNowPlaying(response, station.now_playing_format);
+            }
+        } catch (_) {
+            // Playback can continue when song metadata is unavailable.
+        }
+
+        if (signal.aborted || audio.paused || audio.ended) {
+            return;
+        }
+
+        setPlayerTitle(station.name, track);
+        nowPlayingTimer = setTimeout(function () {
+            refreshNowPlaying(station, signal);
+        }, 15000);
+    }
+
+    async function readNowPlaying(response, format) {
+        if (format === 'text') {
+            return (await response.text()).trim();
+        }
+
+        if (format === 'triton') {
+            const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+            const track = xml.querySelector('nowplaying-info[type="track"]');
+            return formatTrack({
+                artist: track?.querySelector('property[name="track_artist_name"]')?.textContent,
+                title: track?.querySelector('property[name="cue_title"]')?.textContent
+            }, '{artist} – {title}');
+        }
+
+        const data = await response.json();
+        if (format === 'npo') {
+            // NPO's mini-player displays the newest entry in the playlist.
+            const track = Array.isArray(data?.data) ? data.data[0] : undefined;
+            return formatTrack(track, '{artist} – {title}');
+        }
+
+        if (format === 'tavr') {
+            const track = Array.isArray(data) ? data[0] : undefined;
+            return formatTrack(track, '{singer} – {song}');
+        }
+
+        return formatTrack(data, format || '{artist} – {title}');
+    }
+
+    function formatTrack(data, format) {
+        let hasFields = false;
+        let missing = false;
+        const title = format.replace(/\{([^{}]+)\}/g, function (_, path) {
+            hasFields = true;
+            const value = path.split('.').reduce(function (entry, key) {
+                return entry && Object.hasOwn(entry, key) ? entry[key] : undefined;
+            }, data);
+            const field = typeof value === 'string' ? value.trim() : '';
+            missing ||= !field;
+            return field;
+        });
+        return hasFields && !missing ? title.trim() : '';
+    }
+
+    function stopNowPlaying() {
+        clearTimeout(nowPlayingTimer);
+        nowPlayingRequest?.abort();
+        nowPlayingRequest = undefined;
+    }
+
+    function resetPlaybackTitle() {
+        updatePlayButton();
+        if (!audio.paused && !audio.ended) {
+            return;
+        }
+        if (selectedStation && nowPlayingRequest && !audio.error) {
+            setPlayerTitle(selectedStation.name);
+        }
+        stopNowPlaying();
     }
 
     function playCurrent() {
@@ -681,11 +909,13 @@ input[type="range"]:disabled {
     }
 
     function closePlayer() {
+        stopNowPlaying();
+        selectedStation = undefined;
         try { audio.pause(); } catch (_) {}
         audio.removeAttribute('src');
         try { audio.load(); } catch (_) {}
         playButton.disabled = true;
-        title.textContent = 'Kies een zender';
+        setPlayerTitle('Kies een zender');
         updatePlayButton();
     }
 
@@ -706,7 +936,7 @@ input[type="range"]:disabled {
             if (event.button !== undefined && event.button !== 0) {
                 return;
             }
-            if (event.target.closest('.player__close')) {
+            if (event.target.closest('.player__close, .player__station, .player__title-divider, .player__track-viewport')) {
                 return;
             }
 
