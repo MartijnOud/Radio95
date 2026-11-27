@@ -121,6 +121,10 @@ main {
     padding: 1rem 1.5rem;
     background: #000080;
     color: #fff;
+    font-weight: 400;
+}
+body:has(.song-history[open]) .player > .player__title {
+    background-color: #808080;
 }
 .player__caption {
     display: flex;
@@ -151,8 +155,11 @@ main {
 .player__caption--with-track .player__station {
     max-width: 65%;
 }
-.player__title .player__close,
-.player__title button[aria-label="Sluiten"] {
+.player__title-buttons {
+    display: flex;
+    gap: 2px;
+}
+.player__title-buttons button {
     display: block;
     width: 1.6rem;
     height: 1.4rem;
@@ -162,15 +169,82 @@ main {
     padding: 1rem;
     border: 0;
     border-radius: 0;
-    background: #c0c0c0;
-    background-image: var(--icon-close);
+    background-color: #c0c0c0;
     background-position: center;
     background-repeat: no-repeat;
     box-shadow: var(--shadow-raised);
 }
-.player__title .player__close:active,
-.player__title button[aria-label="Sluiten"]:active {
+.player__close {
+    background-image: var(--icon-close);
+}
+.player__help {
+    position: relative;
+}
+.player__help::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--icon-help);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.player__help:disabled::before,
+.js-play:disabled .player__icon {
+    filter: invert(50%) drop-shadow(1px 1px #fff);
+}
+.js-play:disabled .player__icon {
+    color: #000;
+}
+.player__title-buttons button:enabled:active {
     box-shadow: var(--shadow-pressed);
+}
+.song-history {
+    width: min(48rem, calc(100% - 2rem));
+    height: min(36rem, 80dvh);
+    padding: 3px;
+    border: 0;
+    color: #222;
+    background: #c0c0c0;
+    box-shadow: var(--shadow-raised);
+}
+.song-history[open] {
+    display: flex;
+    flex-direction: column;
+}
+.song-history::backdrop {
+    background: transparent;
+}
+.song-history h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: inherit;
+}
+.history-content {
+    min-height: 0;
+    flex: 1;
+    overflow: auto;
+    margin: 1rem;
+    scrollbar-color: #808080 #dfdfdf;
+}
+.history-content p,
+.history-content li {
+    margin: 0;
+    padding: 0.8rem;
+    overflow-wrap: anywhere;
+}
+.history-content ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.history-content small {
+    display: block;
+    margin-top: 3px;
+}
+.history-content small,
+.history-content p {
+    color: #505050;
 }
 .player__window {
     display: flex;
@@ -212,10 +286,31 @@ button:active {
     height: 100%;
     fill: currentColor;
 }
+.player__volume {
+    position: relative;
+    width: 24rem;
+    min-width: 0;
+    margin-inline: 2px;
+}
+.player__volume-ticks {
+    position: absolute;
+    inset-inline: 0.5rem;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+.player__volume-ticks > span {
+    width: 1px;
+    height: 4px;
+    background: #222;
+}
 input[type="range"] {
     appearance: none;
-    width: 24rem;
+    display: block;
+    width: 100%;
     height: 3rem;
+    margin: 0;
     background: transparent;
     cursor: pointer;
     outline: none;
@@ -269,8 +364,8 @@ input[type="range"]:disabled {
     .player__window {
         gap: 1rem;
     }
-    .player__window input[type="range"] {
-        width: 100%;
+    .player__volume {
+        flex: 1;
     }
 }
 </style>
@@ -543,23 +638,45 @@ Optional
     <audio id="aud" preload="none"></audio>
     <div class="player__title">
         <span class="player__caption" aria-live="polite"><span class="player__station">Kies een zender</span><span class="player__title-divider" aria-hidden="true" hidden>|</span><span class="player__track-viewport" hidden><span class="player__track"></span></span></span>
-        <button aria-label="Sluiten" class="player__close"></button>
+        <div class="player__title-buttons">
+            <button type="button" aria-label="Gespeelde nummers openen" aria-haspopup="dialog" aria-controls="song-history" title="Gespeelde nummers" class="player__help" disabled></button>
+            <button type="button" aria-label="Sluiten" class="player__close"></button>
+        </div>
     </div>
     <div class="player__window">
         <button class="js-play" aria-label="Afspelen" disabled><span class="player__icon" aria-hidden="true"></span></button>
-        <input type="range" min="0" max="100" value="100">
+        <div class="player__volume">
+            <input type="range" min="0" max="100" value="100" aria-label="Volume">
+            <span class="player__volume-ticks" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </span>
+        </div>
     </div>
 </div>
+<dialog id="song-history" class="song-history" aria-labelledby="history-title">
+    <div class="player__title">
+        <h2 id="history-title">Gespeelde nummers</h2>
+        <form method="dialog" class="player__title-buttons">
+            <button aria-label="Sluiten" class="player__close"></button>
+        </form>
+    </div>
+    <div class="history-content" role="region" aria-labelledby="history-title" tabindex="0">
+        <p>Nog geen nummers beschikbaar.</p>
+        <ol></ol>
+    </div>
+</dialog>
 <script>
 (function () {
     'use strict';
 
     // Icons `play`, `pause`, `close` from Microns by Stephen Hutchings, licensed under CC BY-SA 4.0
     const ICONS = {
+        help: '<svg xmlns="http://www.w3.org/2000/svg" width="6" height="9" fill="none"><path fill="#000" d="M0 1h2v2H0zM1 0h4v1H1zM4 1h2v2H4zM3 3h2v1H3zM2 4h2v2H2zM2 7h2v2H2z"/></svg>',
         play: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.396 18.433 17 12l-6.604-6.433A2 2 0 0 0 7 7v10a2 2 0 0 0 3.396 1.433"/></svg>',
         pause: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>',
         close: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="7" fill="none"><path fill="#000" fill-rule="evenodd" d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0V0Z" clip-rule="evenodd"/></svg>',
-        thumb: '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="21" fill="none"><path fill="#fff" fill-rule="evenodd" d="M0 0v20h1V1h9V0Z" clip-rule="evenodd"/><path fill="#C0C7C8" d="M1 1h8v18H1z"/><path fill="#87888F" fill-rule="evenodd" d="M9 1h1v19H1v-1h8Z" clip-rule="evenodd"/><path fill="#000" fill-rule="evenodd" d="M10 0h1v21H0v-1h10Z" clip-rule="evenodd"/></svg>'
+        thumb: '<svg xmlns="http://www.w3.org/2000/svg" width="11" height="21" viewBox="0 0 11 21"><path fill="#fff" d="M0 0h11v15l-5.5 6L0 15z"/><path fill="#c0c7c8" d="M1 1h9v13.6l-4.5 5L1 14.6z"/><path fill="#87888f" d="M9 1h1v13.6l-4.5 5v-1.5L9 14.2z"/><path fill="#000" d="M10 0h1v15l-5.5 6v-1.4l4.5-5z"/></svg>'
     };
 
     const root = document.getElementById('stations-root');
@@ -575,8 +692,16 @@ Optional
     const playIcon = playButton.querySelector('.player__icon');
     const volume = player.querySelector('input[type="range"]');
     const closeButton = player.querySelector('.player__close');
+    const helpButton = player.querySelector('.player__help');
     const audio = document.getElementById('aud');
     const stationButtons = new WeakMap();
+    const historyDialog = document.getElementById('song-history');
+    const historyTitleBar = historyDialog.querySelector('.player__title');
+    const historyList = historyDialog.querySelector('ol');
+    const historyEmpty = historyDialog.querySelector('p');
+    const historyTime = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'short', timeStyle: 'short' });
+    let lastLoggedTrack;
+    let historyFlash;
     let selectedStation;
     let nowPlayingRequest;
     let nowPlayingTimer;
@@ -584,6 +709,7 @@ Optional
     let scrollDistance = 0;
 
     document.documentElement.style.setProperty('--icon-close', 'url("data:image/svg+xml;utf8,' + encodeURIComponent(ICONS.close) + '")');
+    document.documentElement.style.setProperty('--icon-help', 'url("data:image/svg+xml;utf8,' + encodeURIComponent(ICONS.help) + '")');
     document.documentElement.style.setProperty('--icon-thumb', 'url("data:image/svg+xml;utf8,' + encodeURIComponent(ICONS.thumb) + '")');
 
     init();
@@ -765,6 +891,13 @@ Optional
         });
 
         closeButton.addEventListener('click', closePlayer);
+        helpButton.addEventListener('click', function () {
+            historyDialog.showModal();
+        });
+        historyDialog.addEventListener('click', flashHistoryTitle);
+        historyDialog.addEventListener('close', function () {
+            historyFlash?.cancel();
+        });
 
         audio.addEventListener('playing', function () {
             updatePlayButton();
@@ -830,9 +963,46 @@ Optional
         }
 
         setPlayerTitle(station.name, track);
+        if (track) {
+            logTrack(station, track);
+        }
         nowPlayingTimer = setTimeout(function () {
             refreshNowPlaying(station, signal);
         }, 15000);
+    }
+
+    function flashHistoryTitle(event) {
+        if (event.target !== historyDialog || reducedMotion.matches) {
+            return;
+        }
+
+        const { left, right, top, bottom } = historyDialog.getBoundingClientRect();
+        if (event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom) {
+            return;
+        }
+
+        historyFlash?.cancel();
+        historyFlash = historyTitleBar.animate([
+            { backgroundColor: '#808080', easing: 'step-end' },
+            { backgroundColor: '#000080' },
+            { backgroundColor: '#000080' }
+        ], { duration: 400 });
+    }
+
+    function logTrack(station, track) {
+        if (lastLoggedTrack?.station === station.name && lastLoggedTrack.track === track) {
+            return;
+        }
+
+        lastLoggedTrack = { station: station.name, track };
+        const item = document.createElement('li');
+        item.textContent = track;
+        const details = document.createElement('small');
+        details.textContent = station.name + ' | ' + historyTime.format(new Date());
+        item.append(details);
+        historyEmpty.hidden = true;
+        historyList.prepend(item);
+        helpButton.disabled = false;
     }
 
     async function readNowPlaying(response, format) {
@@ -936,7 +1106,7 @@ Optional
             if (event.button !== undefined && event.button !== 0) {
                 return;
             }
-            if (event.target.closest('.player__close, .player__station, .player__title-divider, .player__track-viewport')) {
+            if (event.target.closest('button, .player__station, .player__title-divider, .player__track-viewport')) {
                 return;
             }
 
